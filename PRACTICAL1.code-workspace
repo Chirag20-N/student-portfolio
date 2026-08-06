@@ -1,0 +1,12 @@
+{
+	"folders": [
+		{
+			"path": "."
+		},
+		{
+			"name": "Student-Portfolio",
+			"path": "../../Student-Portfolio"
+		}
+	],
+	"settings": {}
+}
