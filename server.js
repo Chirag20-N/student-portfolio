@@ -7,11 +7,13 @@ const PORT = process.env.PORT || 5000;
 app.use(cors());
 app.use(express.json());
 
-app.use((req, res, next) => {
+const requestLogger = (req, res, next) => {
   const timestamp = new Date().toISOString();
   console.log(`[${timestamp}] ${req.method} ${req.url}`);
   next();
-});
+};
+
+app.use(requestLogger);
 
 let tasks = [
   { id: 1, title: 'Complete Practical 1 & 2', description: 'Build component tree and React Router navigation', completed: true },
@@ -19,15 +21,15 @@ let tasks = [
   { id: 3, title: 'Complete Practical 4', description: 'Build Node.js and Express RESTful API backend', completed: false }
 ];
 
-app.get('/tasks', (req, res) => {
+const getAllTasks = (req, res) => {
   res.status(200).json({
     success: true,
     count: tasks.length,
     data: tasks
   });
-});
+};
 
-app.get('/tasks/:id', (req, res, next) => {
+const getTaskById = (req, res, next) => {
   try {
     const id = parseInt(req.params.id, 10);
     const task = tasks.find((t) => t.id === id);
@@ -46,9 +48,9 @@ app.get('/tasks/:id', (req, res, next) => {
   } catch (err) {
     next(err);
   }
-});
+};
 
-app.post('/tasks', (req, res, next) => {
+const createTask = (req, res, next) => {
   try {
     const { title, description } = req.body;
 
@@ -77,9 +79,9 @@ app.post('/tasks', (req, res, next) => {
   } catch (err) {
     next(err);
   }
-});
+};
 
-app.put('/tasks/:id', (req, res, next) => {
+const updateTask = (req, res, next) => {
   try {
     const id = parseInt(req.params.id, 10);
     const taskIndex = tasks.findIndex((t) => t.id === id);
@@ -109,9 +111,9 @@ app.put('/tasks/:id', (req, res, next) => {
   } catch (err) {
     next(err);
   }
-});
+};
 
-app.delete('/tasks/:id', (req, res, next) => {
+const deleteTask = (req, res, next) => {
   try {
     const id = parseInt(req.params.id, 10);
     const taskIndex = tasks.findIndex((t) => t.id === id);
@@ -133,7 +135,17 @@ app.delete('/tasks/:id', (req, res, next) => {
   } catch (err) {
     next(err);
   }
-});
+};
+
+const taskRouter = express.Router();
+
+taskRouter.get('/tasks', getAllTasks);
+taskRouter.get('/tasks/:id', getTaskById);
+taskRouter.post('/tasks', createTask);
+taskRouter.put('/tasks/:id', updateTask);
+taskRouter.delete('/tasks/:id', deleteTask);
+
+app.use('/', taskRouter);
 
 app.post('/contact', (req, res, next) => {
   try {
@@ -164,15 +176,18 @@ app.use((req, res) => {
   });
 });
 
-app.use((err, req, res, next) => {
+const globalErrorHandler = (err, req, res, next) => {
   console.error('Global Error Handler:', err.stack);
   res.status(500).json({
     success: false,
     error: 'Internal Server Error',
     message: err.message
   });
-});
+};
+
+app.use(globalErrorHandler);
 
 app.listen(PORT, () => {
   console.log(`🚀 Task Management API server running on http://localhost:${PORT}`);
 });
+

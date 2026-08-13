@@ -106,12 +106,46 @@ export default function TaskManager() {
   return (
     <div className="page tasks-page section">
       <div className="section-header">
-        <span className="section-tag">Express Backend Integration</span>
-        <h2 className="section-title">Task Management API (Practical 4)</h2>
+        <span className="section-tag">Practical 4</span>
+        <h2 className="section-title">Building a RESTful API with Node.js and Express</h2>
+        <p className="section-subtitle">
+          Task Management System backend architecture with Express Router, Request Logger Middleware, and Global Error Handler.
+        </p>
         <div className={`api-status-badge ${apiOnline ? 'online' : 'offline'}`}>
           <span className="status-dot" />
           {apiOnline ? 'REST API Online (http://localhost:5000)' : 'REST API Offline'}
         </div>
+      </div>
+
+      <div className="architecture-card" style={{
+        background: 'rgba(30, 41, 59, 0.7)',
+        border: '1px solid var(--accent-default)',
+        borderRadius: '12px',
+        padding: '1.25rem',
+        marginBottom: '2rem',
+        fontFamily: 'monospace',
+        fontSize: '0.875rem'
+      }}>
+        <h4 style={{ color: 'var(--accent-default)', marginBottom: '0.75rem', fontFamily: 'inherit' }}>
+          📌 Practical 4 Architecture Diagram
+        </h4>
+        <pre style={{ color: '#e2e8f0', margin: 0, overflowX: 'auto', background: '#0f172a', padding: '1rem', borderRadius: '8px' }}>
+{`Client (Postman/Browser)
+  │
+  ▼
+[Logging Middleware] (requestLogger: timestamp, method, url)
+  │
+  ▼
+Express Router (taskRouter)
+  ├── GET    /tasks       → getAllTasks (Status 200)
+  ├── GET    /tasks/:id   → getTaskById (Status 200 / 404)
+  ├── POST   /tasks       → createTask (Status 201 / 400)
+  ├── PUT    /tasks/:id   → updateTask (Status 200 / 404)
+  └── DELETE /tasks/:id   → deleteTask (Status 200 / 404)
+  │
+  ▼
+[Global Error Handler] (globalErrorHandler: Status 500)`}
+        </pre>
       </div>
 
       <form onSubmit={handleCreateTask} className="task-create-form">
