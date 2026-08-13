@@ -135,6 +135,28 @@ app.delete('/tasks/:id', (req, res, next) => {
   }
 });
 
+app.post('/contact', (req, res, next) => {
+  try {
+    const { name, email, subject, message } = req.body;
+    if (!name || !email || !message) {
+      return res.status(400).json({
+        success: false,
+        error: 'Name, email, and message are required.'
+      });
+    }
+
+    console.log(`📩 New Contact Form Message from ${name} (${email}): ${subject || 'No Subject'} - ${message}`);
+
+    res.status(200).json({
+      success: true,
+      message: 'Contact message received successfully on server.',
+      receivedData: { name, email, subject, message, timestamp: new Date().toISOString() }
+    });
+  } catch (err) {
+    next(err);
+  }
+});
+
 app.use((req, res) => {
   res.status(404).json({
     success: false,
