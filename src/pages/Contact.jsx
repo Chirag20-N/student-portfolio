@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 
 export default function Contact({ contactInfo }) {
-  // useState variable for controlled form input management
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -9,7 +8,6 @@ export default function Contact({ contactInfo }) {
     message: ''
   });
 
-  // useState for form submission feedback toast
   const [submitted, setSubmitted] = useState(false);
 
   const MAX_CHAR_LIMIT = 500;
@@ -17,7 +15,7 @@ export default function Contact({ contactInfo }) {
   const handleChange = (e) => {
     const { name, value } = e.target;
     if (name === 'message' && value.length > MAX_CHAR_LIMIT) {
-      return; // Enforce hard limit
+      return;
     }
     setFormData((prev) => ({
       ...prev,
@@ -47,7 +45,6 @@ export default function Contact({ contactInfo }) {
       </div>
 
       <div className="contact-grid">
-        {/* Contact Information Sidebar */}
         <div className="contact-info-card">
           <h3>Contact Details</h3>
           <p className="contact-intro">
@@ -81,7 +78,6 @@ export default function Contact({ contactInfo }) {
           </div>
         </div>
 
-        {/* Controlled Contact Form */}
         <div className="contact-form-card">
           {submitted ? (
             <div className="form-success-box">
@@ -134,7 +130,6 @@ export default function Contact({ contactInfo }) {
                 />
               </div>
 
-              {/* Message Input with Live Character Counter */}
               <div className="form-group">
                 <label htmlFor="message">Message</label>
                 <textarea
@@ -147,7 +142,6 @@ export default function Contact({ contactInfo }) {
                   required
                 />
                 
-                {/* Live Character Count Requirement */}
                 <div className="char-counter-bar">
                   <span className={`char-counter ${formData.message.length >= MAX_CHAR_LIMIT ? 'limit-reached' : ''}`}>
                     Live Character Count: <strong>{formData.message.length}</strong> / {MAX_CHAR_LIMIT}
@@ -164,7 +158,6 @@ export default function Contact({ contactInfo }) {
                 </div>
               </div>
 
-              {/* Real-time Controlled State Output Preview */}
               <div className="live-preview-box">
                 <span className="live-preview-tag">Real-Time State Preview:</span>
                 <p>

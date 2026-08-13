@@ -1,7 +1,6 @@
 import React from 'react';
 
 export default function Header({ siteTitle, studentName, tagline, themeColor, onThemeChange }) {
-  // Theme color palette options for testing inline style prop dynamically
   const availableThemes = [
     { name: 'Indigo', color: '#6366f1' },
     { name: 'Emerald', color: '#10b981' },
@@ -14,7 +13,6 @@ export default function Header({ siteTitle, studentName, tagline, themeColor, on
     <header
       id="header"
       className="portfolio-header"
-      /* Applying theme color prop directly as an inline style */
       style={{
         borderColor: themeColor,
         boxShadow: `0 20px 40px -15px ${themeColor}33`,
@@ -60,7 +58,6 @@ export default function Header({ siteTitle, studentName, tagline, themeColor, on
           </a>
         </div>
 
-        {/* Theme Picker to dynamically test themeColor prop inline styling */}
         <div className="theme-picker-container">
           <span className="theme-picker-label">Inline Style Theme Prop:</span>
           <div className="theme-picker-buttons">

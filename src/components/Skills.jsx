@@ -3,10 +3,8 @@ import React, { useState } from 'react';
 export default function Skills({ skills }) {
   const [selectedCategory, setSelectedCategory] = useState('All');
 
-  // Extract unique categories dynamically from skills array prop
   const categories = ['All', ...new Set(skills.map((skill) => skill.category))];
 
-  // Filter skills based on active category
   const filteredSkills = selectedCategory === 'All'
     ? skills
     : skills.filter((skill) => skill.category === selectedCategory);
@@ -19,7 +17,6 @@ export default function Skills({ skills }) {
         <p className="section-subtitle">Dynamically rendered skill stack passed via props.</p>
       </div>
 
-      {/* Category Filters */}
       <div className="skills-filter">
         {categories.map((category) => (
           <button
@@ -33,7 +30,6 @@ export default function Skills({ skills }) {
         ))}
       </div>
 
-      {/* Dynamic Skill Cards Grid */}
       <div className="skills-grid">
         {filteredSkills.map((skill) => (
           <div key={skill.id} className="skill-card">

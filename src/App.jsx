@@ -4,18 +4,15 @@ import NavBar from './components/NavBar';
 import Footer from './components/Footer';
 import Home from './pages/Home';
 import Projects from './pages/Projects';
+import TaskManager from './pages/TaskManager';
 import Contact from './pages/Contact';
 import NotFound from './pages/NotFound';
 import './App.css';
 
 export default function App() {
-  // useState variable for Dark/Light Mode Theme Toggle
   const [themeMode, setThemeMode] = useState('dark');
-
-  // useState variable for inline header theme color prop
   const [headerThemeColor, setHeaderThemeColor] = useState('#6366f1');
 
-  // Apply dark/light theme class to document root element
   useEffect(() => {
     document.documentElement.classList.remove('light-theme', 'dark-theme');
     document.documentElement.classList.add(`${themeMode}-theme`);
@@ -25,7 +22,6 @@ export default function App() {
     setThemeMode((prev) => (prev === 'dark' ? 'light' : 'dark'));
   };
 
-  // Student portfolio data passed via props
   const studentInfo = {
     studentName: 'Chirag Nakum',
     siteTitle: 'React & Frontend Web Developer',
@@ -51,8 +47,8 @@ export default function App() {
     ],
     highlights: [
       { icon: '🚀', value: '15+', label: 'Projects Built' },
-      { icon: '⭐', value: '3.9', label: 'Cumulative GPA' },
-      { icon: '💻', value: '3+', label: 'Years Coding' },
+      { icon: '⭐', value: '6.51', label: 'Cumulative CGPA' },
+      { icon: '💻', value: '2+', label: 'Years Coding' },
       { icon: '🎯', value: '100%', label: 'Dedication' }
     ]
   };
@@ -67,14 +63,12 @@ export default function App() {
 
   return (
     <div className={`app-container ${themeMode}-theme`}>
-      {/* NavBar with React Router links and theme toggle */}
       <NavBar
         themeMode={themeMode}
         onToggleTheme={toggleThemeMode}
       />
 
       <main className="main-content">
-        {/* React Router Routes */}
         <Routes>
           <Route
             path="/"
@@ -89,13 +83,12 @@ export default function App() {
             }
           />
           <Route path="/projects" element={<Projects />} />
+          <Route path="/tasks" element={<TaskManager />} />
           <Route path="/contact" element={<Contact contactInfo={contactInfo} />} />
-          {/* 404 Custom Error Route */}
           <Route path="*" element={<NotFound />} />
         </Routes>
       </main>
 
-      {/* Footer Component */}
       <Footer
         contactInfo={contactInfo}
         studentName={studentInfo.studentName}

@@ -5,6 +5,7 @@ export default function NavBar({ themeMode, onToggleTheme }) {
   const navItems = [
     { path: '/', label: 'Home' },
     { path: '/projects', label: 'Projects' },
+    { path: '/tasks', label: 'Tasks' },
     { path: '/contact', label: 'Contact' },
   ];
 
@@ -31,7 +32,6 @@ export default function NavBar({ themeMode, onToggleTheme }) {
             ))}
           </ul>
 
-          {/* Dark / Light Mode Toggle Button using useState */}
           <button
             type="button"
             className="theme-mode-toggle"
