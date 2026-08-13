@@ -1261,8 +1261,8 @@ html.light-theme {
 }
 
 .task-card.completed {
-  opacity: 0.75;
-  border-color: rgba(16, 185, 129, 0.3);
+  border-color: rgba(16, 185, 129, 0.4);
+  background: rgba(16, 185, 129, 0.04);
 }
 
 .task-card-header {
@@ -1298,8 +1298,10 @@ html.light-theme {
 }
 
 .task-card.completed .task-title {
-  text-decoration: line-through;
+  color: var(--text-primary);
+  font-weight: 700;
 }
+
 
 .task-desc {
   font-size: 0.9rem;
