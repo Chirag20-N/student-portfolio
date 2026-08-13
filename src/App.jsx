@@ -54,7 +54,7 @@ export default function App() {
   };
 
   const contactInfo = {
-    email: 'chiragnakum21@gmail.com',
+    email: 'nakumchirag21@gmail.com',
     phone: '+91 8160415162',
     location: 'Gujarat, India',
     github: 'https://github.com',
